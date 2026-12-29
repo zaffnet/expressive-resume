@@ -42,7 +42,7 @@
 \newlength{\headinggap}
 \newlength{\entrygap}
 \newlength{\bulletgap}
-\setlength{\sectiongap}{9pt}
+\setlength{\sectiongap}{8pt}
 \setlength{\headinggap}{2pt}
 \setlength{\entrygap}{5pt}
 \setlength{\bulletgap}{2pt}
@@ -144,7 +144,7 @@
 }
 
 \newcommand{\achievementSkill}[1]{%
-  \par\addvspace{\bulletgap}%
+  \par\if@nobreak\else\addvspace{\bulletgap}\fi
   {\normaltextfont\noindent\ignorespaces #1\par}%
 }
 

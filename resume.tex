@@ -53,7 +53,7 @@
       -- (1, 1);
     \path[draw, line width = 0.6] (0.6, 1)
       -- (1, 1) -- (1, 0.6);
-    }
+    }%
   }}
 
 \usepackage[backend=biber,style=ieee,giveninits=false,maxbibnames=5,sorting=ydnt]{biblatex}
@@ -116,6 +116,7 @@
 
 \begin{document}
 \raggedright
+\frenchspacing
 
 % ----- Name + Contact Information -----
 \resumeheader[
@@ -169,7 +170,7 @@
             Built a text-to-speech annotation platform (\tech{Angular}, \tech{Sanic}) and raised annotator efficiency by 12\% with hotkeys and text completion.
         }
         \achievement{
-            Built a synthetic speech generator (\tech{spaCy}, \tech{Coqui TTS}) that helped improve keyword recognition by 26\% relative on a real test set \cite{li2023ngramboostingimprovingcontextual}.
+            Generated synthetic speech (\tech{spaCy}, \tech{Coqui TTS}) to tune and test a method that improved keyword recognition by 26\% relative \cite{li2023ngramboostingimprovingcontextual}.
         }
         \achievement{
             Automated pronunciation generation in \tech{Kubeflow}, which added $\sim$10,000 words in a year and helped the team beat a benchmark \cite{gautam-etal-2021-avengers}.
@@ -201,8 +202,8 @@
 \experience{
     \role{MASc Computer Engineering}{University of Toronto}{May 2023 -- Jun 2025}{
         \achievement{
-            \textbf{Thesis}: \href{https://files.zafarmahmood.com/thesis.pdf}{A Fully Generative Motivational Interviewing Chatbot for Moving Smokers Towards the Decision to Quit and LLM-Based Synthetic Smokers} \hspace{1pt}\textbar\hspace{1pt}  {\href{https://files.zafarmahmood.com/TRWOU2SP-redacted.pdf}{\textbf{GPA}: 4.0/4.0 \tech{\ExternalLink}}
-        }}
+            \textbf{Thesis}: \href{https://files.zafarmahmood.com/thesis.pdf}{A Fully Generative Motivational Interviewing Chatbot for Moving Smokers Towards the Decision to Quit and LLM-Based Synthetic Smokers \tech{\ExternalLink}} \hspace{1pt}\textbar\hspace{1pt}  \textbf{GPA}: 4.0/4.0
+        }
         \achievement{
             Deployed a multi-agent therapeutic chatbot \cite{mahmood2025fullygenerativemotivationalinterviewing} on \tech{Amazon ECS}. Smokers' confidence in quitting rose by 1.7 points on average \mbox{(0--10 scale)}. It scored 17\% higher on empathy than its predecessor, and 98\% of its replies followed motivational interviewing practice.
         }
@@ -225,15 +226,15 @@
 
     \project{\href{https://github.com/zaffnet/qareen}{\texttt{qareen}: A Framework to Discover Relevant and Diverse Multimodal Few-shot Examples \tech{\ExternalLink}}}
         {2025}
-        {\achievement{Balanced relevance and diversity with Maximum Marginal Relevance; combined text and image signals by weighted sum or rank fusion.}
+        {\achievement{Balanced relevance and diversity with Maximum Marginal Relevance; combined text and image signals with a tunable weight.}
         }
     \project{\href{https://www.eecg.utoronto.ca/~jayar/ece1786.2023/download/autoannomi.pdf}{AutoAnnoMI: A Framework to Automate the Annotations of MI Conversations using LLMs \tech{\ExternalLink}}}
     {2023}
-    {\achievement{Co-built an LLM tool to label counselling utterances; chain-of-thought and few-shot examples raised accuracy by $\sim$12\% over the baseline.}
+    {\achievement{Co-built an LLM tool to label counselling sessions; context and better prompts raised accuracy on reflections from 74\% to 90\%.}
     }
     \project
-    {\href{https://www.kaggle.com/c/donorschoose-application-screening/discussion/55396}{Best Kernel Award among 80 kernels, Kaggle DonorsChoose.org Application Screening \tech{\ExternalLink}}}{2018}{}
+    {\href{https://www.kaggle.com/c/donorschoose-application-screening/discussion/55396}{First Place Kernel Award, Kaggle DonorsChoose.org Application Screening \tech{\ExternalLink}}}{2018}{}
     \project
-    {\href{https://zaffnet.github.io/batch-normalization}{Benchmarking Batch Renormalization in PyTorch \tech{\ExternalLink}}}{2017}{}
+    {\href{https://zaffnet.github.io/batch-normalization}{Tutorial: Training Deep Neural Networks with Batch Normalization \tech{\ExternalLink}}}{2017}{}
 
 \end{document}

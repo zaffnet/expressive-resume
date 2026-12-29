@@ -5,7 +5,7 @@
 
 \LoadClass{Expressive}
 
-\RequirePackage[letterpaper, margin=0.5in, footskip=16pt]{geometry}
+\RequirePackage[letterpaper, margin=0.5in, includefoot, footskip=16pt]{geometry}
 \pagestyle{empty}
 
 \newcommand{\headersep}{\hspace{14pt}}
