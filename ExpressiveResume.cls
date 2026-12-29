@@ -22,10 +22,10 @@
     state,
     qrcode
 ]{%
-\begin{center}
-    \fontsize{22}{26}\selectfont\textsc{\commandkey{firstname}\space\commandkey{lastname}}
-    \\[3pt]
-\fontsize{10}{12}\selectfont{
+{\centering
+    {\fontsize{22}{26}\selectfont\textsc{\commandkey{firstname}\space\commandkey{lastname}}\par}
+    \vspace{3pt}
+{\normaltextfont
     \ifcommandkey{state}{\location{\ifcommandkey{city}{\commandkey{city}, }{}\commandkey{state}}}{}%
     \ifcommandkey{phone}{\headersep\phone{\commandkey{phone}}}{}%
     \ifcommandkey{email}{\headersep\email{\commandkey{email}}}{}%
@@ -41,9 +41,7 @@
         \end{tikzpicture}
     }{}%
 
-} % End of \noindent\normaltextfont group
-\end{center}
-\vspace{2pt}
+\par}}%
 }
 
 

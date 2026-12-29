@@ -37,23 +37,33 @@
 }
 
 
-\setlist{nosep,topsep=1.8pt, partopsep=0pt, parsep=0pt, itemsep=0pt,leftmargin=13pt}
+% All vertical spacing comes from these four lengths.
+\newlength{\sectiongap}
+\newlength{\headinggap}
+\newlength{\entrygap}
+\newlength{\bulletgap}
+\setlength{\sectiongap}{9pt}
+\setlength{\headinggap}{2pt}
+\setlength{\entrygap}{5pt}
+\setlength{\bulletgap}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% The section heading already sets the gap before the first entry.
+\newcommand{\startentry}{\par\if@nobreak\else\addvspace{\entrygap}\fi}
+
+\setlist{nosep}
 
 
 \RequirePackage{titlesec}
 
-\titleformat{\section} % command
-  {\vspace{-12pt}\color{blue}\sectionfont\bfseries\selectfont\sectionfont\scshape\raggedright} % format
-  {} % label
-  {0em} % sep
-  {\vspace{-2pt}\\[-3pt]} % before-code (top rule)
-  [] % after-code (bottom rule)
+\titleformat{\section}
+  {\color{blue}\sectionfont\bfseries\scshape\raggedright}
+  {}
+  {0em}
+  {}
 
-\titlespacing{\section}
-  {-5pt}  % left
-  {4pt}  % before-sep % 3pt
-  {2pt}  % after-sep
-  [0pt]
+\titlespacing*{\section}{0pt}{\sectiongap}{\headinggap}
 
 
 % Subsection Formatting (slightly smaller)
@@ -122,46 +132,32 @@
 \newcommand{\tech}[1]{{{\color{Brown}{\fontseries{sb}\selectfont{#1}}}}}
 \newcommand{\tenure}[1]{\textsc{#1}}
 
-\setlist[itemize]{label=\raisebox{0.2ex}{\small$\bullet$}, leftmargin=1.5em}
+\setlist[itemize]{label=\raisebox{0.2ex}{\small$\bullet$}, labelindent=0pt, labelsep=0.4em, leftmargin=*}
 
 \newcommand{\achievement}[1]{%
-  {\normaltextfont  % or \normaltextfont if defined
-    \setlength{\itemsep}{0pt}
-    \setlength{\parskip}{0pt}
-    \setlength{\parsep}{0pt}
-    \setlength{\topsep}{0pt}
-    \begin{itemize}[nosep, leftmargin=0.7em]
-      \item \setlength{\baselineskip}{0.92\baselineskip}
-      #1
+  \par\addvspace{\bulletgap}%
+  {\normaltextfont
+    \begin{itemize}
+      \item #1
     \end{itemize}
-    \vspace{1.5pt}
   }%
 }
 
 \newcommand{\achievementSkill}[1]{%
-  {\normaltextfont  % or \normaltextfont if defined
-    \setlength{\itemsep}{0pt}
-    \setlength{\parskip}{0pt}
-    \setlength{\parsep}{0pt}
-    \setlength{\topsep}{0pt}
-    \begin{itemize}[nosep, leftmargin=0em]
-      \item[] \setlength{\baselineskip}{0.92\baselineskip}
-      #1
-    \end{itemize}
-    \vspace{1.5pt}
-  }%
+  \par\addvspace{\bulletgap}%
+  {\normaltextfont\noindent\ignorespaces #1\par}%
 }
 
 
 \newcommand{\project}[3]{%
-  \noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
-    {\subsectionfont\bfseries #1} & {\subsectionfont\bfseries #2}\\
-  \end{tabular*}\par
-  \vspace{0.5pt}#3 \vspace{1pt}
+  \startentry
+  \noindent{\subsectionfont\bfseries #1\hfill #2}\par
+  #3%
 }
 
 
 \newcommand{\role}[4]{%
+  \startentry
   \noindent
   % Box 1: Left-aligned. 
   % \rlap prints this box but makes it take up 0 width,
@@ -180,7 +176,7 @@
   \makebox[\linewidth][r]{{\subsectionfont\bfseries\selectfont{#3}}}\par
   %
   % The description text below
-  \vspace{0.2em}#4 \vspace{3pt}
+  #4%
 }
 
 
