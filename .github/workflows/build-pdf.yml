@@ -20,20 +20,8 @@ jobs:
       # The PR write permission is only needed for the final step to leave a comment
       pull-requests: write
 
-    env:
-      R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-      R2_BUCKET: resume
-      BASE_URL: ${{ secrets.CDN_BASE_URL }}
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install AWS CLI v2
-        run: |
-          curl -sSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
-          unzip -q awscliv2.zip
-          sudo ./aws/install --bin-dir /usr/local/bin --install-dir /usr/local/aws-cli --update
-          aws --version
 
       - name: Build PDF
         run: |
@@ -41,72 +29,58 @@ jobs:
           # Fails the step if the resume.pdf file was not created
           test -f resume.pdf
 
-      - name: Compute branch-safe name
-        id: meta
+      - name: Render pages for review
         run: |
-          # Use GITHUB_HEAD_REF for PRs, GITHUB_REF_NAME for pushes to branches like 'main'
-          BR="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
-          # Clean up the branch name for use in the file path
-          SAFE="${BR//\//-}"
-          SAFE="${SAFE// /-}"
-          SAFE="${SAFE//[^[:alnum:]-]/-}"
-          SHA="${GITHUB_SHA::8}"
-          
-          # Outputs for later steps
-          echo "safe=${SAFE}" >> "$GITHUB_OUTPUT"
-          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
-          
-          # The full unique filename: e.g., resume-feature-a-b8d234f9.pdf
-          echo "pdf=resume-${SAFE}-${SHA}.pdf" >> "$GITHUB_OUTPUT"
-          # The key used for R2 upload: e.g., feature-a-b8d234f9.pdf
-          echo "unique_key=${SAFE}-${SHA}.pdf" >> "$GITHUB_OUTPUT"
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pdftoppm -r 150 -png resume.pdf page
 
-      - name: Rename PDF
-        # Rename the built file to its unique name
-        run: mv resume.pdf "${{ steps.meta.outputs.pdf }}"
+      - name: Save pages for review
+        id: pages
+        uses: actions/upload-artifact@v7
+        with:
+          name: resume-pages
+          path: |
+            page-*.png
+            resume.pdf
 
-      - name: Upload to Cloudflare R2
-        id: upload
+      - name: Check that the resume is one US Letter page
+        run: |
+          pdfinfo resume.pdf | tee info.txt
+          grep -Eq '^Pages: +1$' info.txt
+          grep -Eq '^Page size: +612 x 792 pts' info.txt
+
+      - name: Publish to Cloudflare R2
+        # The bucket is public, so drafts from pull requests stay out of it
+        if: github.event_name == 'push'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_EC2_METADATA_DISABLED: "true"
+          R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
         run: |
-          UNIQUE_KEY="${{ steps.meta.outputs.unique_key }}"
-          
-          # 1. Upload the unique, branch-safe file (always done for archival)
-          aws s3 cp "${{ steps.meta.outputs.pdf }}" "s3://${R2_BUCKET}/${UNIQUE_KEY}" \
+          curl -sSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+          unzip -q awscliv2.zip
+          sudo ./aws/install --bin-dir /usr/local/bin --install-dir /usr/local/aws-cli --update
+
+          # Archive this version
+          aws s3 cp resume.pdf "s3://resume/main-${GITHUB_SHA::8}.pdf" \
             --endpoint-url "${R2_ENDPOINT}" \
             --content-type application/pdf
 
-          # 2. Conditional upload for the main branch to create a canonical 'latest' link
-          if [[ "${{ github.ref_name }}" == "main" ]]; then
-            CANONICAL_KEY="zafarullah-mahmood-resume.pdf"
-            
-            # Overwrite the 'latest' file with the new build
-            aws s3 cp "${{ steps.meta.outputs.pdf }}" "s3://${R2_BUCKET}/${CANONICAL_KEY}" \
-              --endpoint-url "${R2_ENDPOINT}" \
-              --content-type application/pdf
-              
-            # Set the URL to the canonical link for the job output
-            echo "url=${BASE_URL}/${CANONICAL_KEY}" >> "$GITHUB_OUTPUT"
-          else
-            # Set the URL to the unique link for PR comments
-            echo "url=${BASE_URL}/${UNIQUE_KEY}" >> "$GITHUB_OUTPUT"
-          fi
+          # Without no-cache, Cloudflare serves the old PDF for up to four hours
+          aws s3 cp resume.pdf "s3://resume/zafarullah-mahmood-resume.pdf" \
+            --endpoint-url "${R2_ENDPOINT}" \
+            --cache-control no-cache \
+            --content-type application/pdf
 
-      - name: Comment URL on PR
-        # Only run this step if the event was a pull request
+      - name: Comment link on PR
         if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
         with:
           script: |
-            const url = `${{ steps.upload.outputs.url }}`
-            const body = `Built PDF: ${url}`
-            
             github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.payload.pull_request.number,
-              body
+              body: `Built PDF and page images: ${{ steps.pages.outputs.artifact-url }}`
             })
