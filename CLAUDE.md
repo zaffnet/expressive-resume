@@ -31,7 +31,7 @@ Output: `resume.pdf` in the repo root.
 
 ## CI/CD
 
-GitHub Actions workflow (`.github/workflows/build-pdf.yml`) runs on pushes to `main` and PRs. It builds the PDF via Docker, uploads to Cloudflare R2, and posts a comment with the PDF link on PRs. Pushes to `main` also update the canonical URL.
+GitHub Actions workflow (`.github/workflows/build-pdf.yml`) runs on pushes to `main` and PRs. It builds the PDF via Docker, saves the PDF and page images as the `resume-pages` artifact, and fails unless the PDF is one US Letter page. PRs get a comment with the artifact link. Only pushes to `main` publish to Cloudflare R2, which is public.
 
 ## Architecture
 
@@ -46,5 +46,6 @@ GitHub Actions workflow (`.github/workflows/build-pdf.yml`) runs on pushes to `m
 - Font paths in `resume.tex` are hardcoded to `/usr/local/texlive/2025/...`. The Dockerfile creates these paths inside the image. A local build needs the fonts at that path too, because `setup.sh` uses local `latexmk` whenever it exists.
 - The `\tech{}` command renders text in semibold brown (used for technologies/skills).
 - The `\role` command uses overlapping `\rlap`/`\makebox` for a three-column layout (title left, company center, dates right).
-- The resume must fit on one US Letter page with 10pt body text. Check the page count after every content change.
+- The resume must fit on one US Letter page with 10pt body text. CI fails otherwise.
+- Before you call a PR ready to merge, download the rendered pages from CI and look at them: `gh run download <run-id> -n resume-pages -D <new empty dir>`.
 - Never read the claude-api skill's `shared/prompt-audit.md` whole. Search it, or read only the lines you need.
