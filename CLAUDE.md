@@ -22,9 +22,9 @@ The build requires XeLaTeX (for `fontspec`/OpenType fonts) and Biber (for biblio
 
 `setup.sh` auto-selects local vs Docker. The Docker path builds the `resume-builder` image from the `Dockerfile` (based on `thubo/latexmk`) which installs EB Garamond and TeX Gyre Math fonts into the TeX Live tree.
 
-The core compile command (used by CI) is:
+CI runs `setup.sh`, which compiles with:
 ```bash
-latexmk -xelatex resume.tex
+latexmk -f -xelatex resume.tex
 ```
 
 Output: `resume.pdf` in the repo root.
@@ -36,14 +36,14 @@ GitHub Actions workflow (`.github/workflows/build-pdf.yml`) runs on pushes to `m
 ## Architecture
 
 - **`Expressive.cls`** — Base class: defines section/subsection formatting, custom commands (`\achievement`, `\achievementSkill`, `\role`, `\project`, `\tech`, `\mooc`), contact info commands (`\email`, `\phone`, `\github`, `\linkedin`, `\kaggle`, `\webpage`, `\location`), color scheme, hyperlink setup, and list styling. Uses `keycommand` for named arguments.
-- **`ExpressiveResume.cls`** — Resume-specific subclass: loads `Expressive`, sets page geometry (14in × 20in), and defines `\resumeheader` (a key-value command for the name/contact block with optional QR code overlay).
+- **`ExpressiveResume.cls`** — Resume-specific subclass: loads `Expressive`, sets page geometry (14in × 20.5in), and defines `\resumeheader` (a key-value command for the name/contact block with optional QR code overlay).
 - **`resume.tex`** — The actual resume content. Sets fonts (EB Garamond via absolute TeX Live paths), configures `biblatex` with custom author bolding and a custom `inproceedings` driver, and uses the commands from the class files.
 - **`publications.bib`** — BibTeX entries for publications, cited from `resume.tex`.
 - **`latexmkrc`** — Perl config for latexmk: adds glossary custom dependencies and cleanup extensions.
 
 ## Key Details
 
-- Font paths in `resume.tex` are hardcoded to `/usr/local/texlive/2025/...` — the Dockerfile ensures these paths exist regardless of the host TeX Live version.
+- Font paths in `resume.tex` are hardcoded to `/usr/local/texlive/2025/...`. The Dockerfile creates these paths inside the image. A local build needs the fonts at that path too, because `setup.sh` uses local `latexmk` whenever it exists.
 - The `\tech{}` command renders text in semibold brown (used for technologies/skills).
 - The `\role` command uses overlapping `\rlap`/`\makebox` for a three-column layout (title left, company center, dates right).
-- Page size is 14in × 20in (not standard letter) — this is intentional for the resume layout.
+- Page size is 14in × 20.5in (not standard letter) — this is intentional for the resume layout.
