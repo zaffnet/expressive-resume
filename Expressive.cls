@@ -96,7 +96,16 @@
 \newcommand{\contactseparator}{\hspace{3pt}·\hspace{4pt}}
 
 \newcommand{\email}[1]{\faIcon{envelope} \href{mailto:#1}{#1}}
-\newcommand{\phone}[1]{\faIcon{phone-alt} \href{tel:+1-#1}{#1}}
+% The number must include its country code. The link keeps only the digits and the plus sign.
+\ExplSyntaxOn
+\tl_new:N \l__expressive_phone_tl
+\newcommand{\phone}[1]{
+  \tl_set:Ne \l__expressive_phone_tl {#1}
+  \regex_replace_all:nnN { [^+0-9] } { } \l__expressive_phone_tl
+  \faIcon{phone-alt} \c_space_tl
+  \exp_args:Ne \href { tel \c_colon_str \l__expressive_phone_tl } {#1}
+}
+\ExplSyntaxOff
 \newcommand{\github}[1]{\faIcon{github} \href{https://github.com/#1/}{#1}}
 \newcommand{\linkedin}[1]{\faIcon{linkedin} \href{https://linkedin.com/in/#1/}{#1}}
 \newcommand{\location}[1]{\faIcon{map-marker-alt} #1}
