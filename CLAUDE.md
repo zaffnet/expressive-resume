@@ -47,3 +47,4 @@ GitHub Actions workflow (`.github/workflows/build-pdf.yml`) runs on pushes to `m
 - The `\tech{}` command renders text in semibold brown (used for technologies/skills).
 - The `\role` command uses overlapping `\rlap`/`\makebox` for a three-column layout (title left, company center, dates right).
 - Page size is 14in × 20.5in (not standard letter) — this is intentional for the resume layout.
+- Never read the claude-api skill's `shared/prompt-audit.md` whole. Search it, or read only the lines you need.
