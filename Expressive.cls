@@ -1,9 +1,9 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{Expressive}[2024/08/10 Base Class for Expressive Resumes/Cover Letters]
 
-\newcommand{\sectionfont}{\fontsize{21}{25.2}\selectfont} % Slightly bigger than normal
-\newcommand{\subsectionfont}{\fontsize{18}{21.6}\selectfont} % Slightly smaller than section
-\newcommand{\normaltextfont}{\fontsize{16.3}{19.56}\selectfont} % Base text
+\newcommand{\sectionfont}{\fontsize{13}{15.6}\selectfont} % Slightly bigger than normal
+\newcommand{\subsectionfont}{\fontsize{11}{13.2}\selectfont} % Slightly smaller than section
+\newcommand{\normaltextfont}{\fontsize{10}{12}\selectfont} % Base text
 
 
 
@@ -43,7 +43,7 @@
 \RequirePackage{titlesec}
 
 \titleformat{\section} % command
-  {\vspace{-19pt}\color{blue}\sectionfont\bfseries\selectfont\sectionfont\scshape\raggedright} % format
+  {\vspace{-12pt}\color{blue}\sectionfont\bfseries\selectfont\sectionfont\scshape\raggedright} % format
   {} % label
   {0em} % sep
   {\vspace{-2pt}\\[-3pt]} % before-code (top rule)
@@ -130,11 +130,11 @@
     \setlength{\parskip}{0pt}
     \setlength{\parsep}{0pt}
     \setlength{\topsep}{0pt}
-    \begin{itemize}[leftmargin=0.7em]
-      \item \setlength{\baselineskip}{0.92\baselineskip} 
+    \begin{itemize}[nosep, leftmargin=0.7em]
+      \item \setlength{\baselineskip}{0.92\baselineskip}
       #1
     \end{itemize}
-    \vspace{0.3em}
+    \vspace{1.5pt}
   }%
 }
 
@@ -144,11 +144,11 @@
     \setlength{\parskip}{0pt}
     \setlength{\parsep}{0pt}
     \setlength{\topsep}{0pt}
-    \begin{itemize}[leftmargin=0em]
-      \item[] \setlength{\baselineskip}{0.92\baselineskip} 
+    \begin{itemize}[nosep, leftmargin=0em]
+      \item[] \setlength{\baselineskip}{0.92\baselineskip}
       #1
     \end{itemize}
-    \vspace{0.3em}
+    \vspace{1.5pt}
   }%
 }
 
@@ -180,7 +180,7 @@
   \makebox[\linewidth][r]{{\subsectionfont\bfseries\selectfont{#3}}}\par
   %
   % The description text below
-  \vspace{0.3em}#4 \vspace{5pt}
+  \vspace{0.2em}#4 \vspace{3pt}
 }
 
 

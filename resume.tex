@@ -2,7 +2,6 @@
 \usepackage{tabularx}
 \usepackage{tikz}
 \usepackage[skins]{tcolorbox}
-\usepackage{pifont}
 
 % Use the fontspec package for modern font management
 \usepackage{fontspec}
@@ -27,6 +26,12 @@
   Extension = .otf
 ]
 
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\normaltextfont Eligible to work in Canada without sponsorship.}
+
 \usepackage{setspace}
 \renewcommand{\baselinestretch}{1.0}
 
@@ -40,25 +45,26 @@
           --++ (0.6, 0)
           --++ (0, -1);
         \path[draw,
-          line width = 1,
+          line width = 0.6,
           rounded corners=0.75]
           (0,0) rectangle (1,1);
     \end{scope}
-    \path[draw, line width = 1] (0.5, 0.5)
+    \path[draw, line width = 0.6] (0.5, 0.5)
       -- (1, 1);
-    \path[draw, line width = 1] (0.6, 1)
+    \path[draw, line width = 0.6] (0.6, 1)
       -- (1, 1) -- (1, 0.6);
     }
   }}
 
-\usepackage{fancyhdr}
-\usepackage[backend=biber,style=ieee,giveninits=false,maxbibnames=4]{biblatex}
+\usepackage[backend=biber,style=ieee,giveninits=false,maxbibnames=5,sorting=ydnt]{biblatex}
 \addbibresource{publications.bib}
 
 \renewcommand*{\bibfont}{\normaltextfont}
+\setlength{\bibitemsep}{1pt}
 
 \DeclareFieldFormat{year}{\textbf{#1}}
 \DeclareNameFormat{author}{%
+  \ifnumgreater{\value{listcount}}{1}{\addcomma\space}{}%
   \ifboolexpr{
     test {\ifdefstring{\namepartgiven}{Z.}}
     and
@@ -75,12 +81,14 @@
   \usebibmacro{begentry}%
   \iffieldundef{url}
     {%
+      \printnames{author}\addperiod\space
       \printfield{title}\addperiod\space
       \space\printfield{booktitle}\addcomma\space
       \printfield{year}\addperiod
     }{%
       \href{\thefield{url}}{%
-        \parbox{\linewidth}{%
+        \parbox[t]{\linewidth}{%
+          \printnames{author}\addperiod\space
           \printfield{title}\addperiod\space
           \space\printfield{booktitle}\addcomma\space
           \printfield{year}\addperiod\space \tech{\ExternalLink}
@@ -97,9 +105,6 @@
     pdfkeywords={NLP, machine learning, AI, software engineer, resume}
 }
 
-
-\newcommand{\mainBullet}{\hspace{12pt}\color{blue}\fontsize{11}{13.2}\selectfont{\ding{70}}}
-
 \begin{document}
 
 % ----- Name + Contact Information -----
@@ -115,146 +120,114 @@
     state=ON,
 ]
 
-\thispagestyle{plain}
+\section{Work Experience}
 
-\vspace{-5pt}
+\experience{
+    \role{Senior Software Engineer - AI}{Thomson Reuters}{Jan 2026 -- Present}{
+        \achievement{
+            Build AI agents that read court records and prepare them for publication in Thomson Reuters' legal products.
+        }
+        \achievement{
+            Design a two-agent research system: one agent researches legal questions in advance, and the other answers users from that work.
+        }
+        \achievement{
+            Evaluate the agents and run them in production.
+        }
+    }
+}
+
+\experience{
+    \role{ML Engineer}{Pinterest / Innodata Inc.}{Jun 2025 -- Dec 2025}{
+        \achievement{
+            Improved the relevance of hybrid search for the Women's Fashion vertical through context engineering and prompt optimization.
+        }
+        \achievement{
+            Automated data labeling with an LLM judge whose ratings matched human raters, which reduced manual labeling.
+        }
+    }
+}
+
+\experience{
+    \role{NLP Engineer}{Dialpad Canada Inc.}{Apr 2019 -- Aug 2023}{
+        \achievement{
+            Deployed a real-time Spanish-English sentiment model that reached target F1 on Spanish with no loss on English (\tech{transformers}, \tech{spaCy}).
+        }
+        \achievement{
+            Reduced real-time latency by 4\% with one multi-head \tech{BERT} model for punctuation and casing, and fixed bottlenecks in its tokenizer.
+        }
+        \achievement{
+            Improved annotator efficiency by 12\% by building a text-to-speech annotation platform (\tech{Angular}, \tech{Sanic}, \tech{PostgreSQL}).
+        }
+        \achievement{
+            Improved keyword recognition by 26\% relative on a real test set by generating synthetic speech to train a keyword boosting algorithm \cite{li2023ngramboostingimprovingcontextual}.
+        }
+        \achievement{
+            Built a \tech{Kubeflow} pipeline that added $\sim$10,000 pronunciations of new words in a year and helped the team beat a benchmark \cite{gautam-etal-2021-avengers}.
+        }
+    }
+}
+
+\experience{
+    \role{Data Scientist}{Exzeo Software Pvt. Ltd.}{Jun 2018 -- Mar 2019}{
+        \achievement{
+            Designed a text-based, omni-channel conversational agent using \tech{Google Dialogflow} to help customers file insurance claims.
+        }
+    }
+}
+
 \section{Skills}
 \achievementSkill{
 \tech{Programming Languages}: Python (Fluent), C/C++ (Familiar), JavaScript (Prior experience)
-}\vspace{-6pt}
+}
 \achievementSkill{
 \tech{AI / ML Frameworks}: PyTorch, Keras, Hugging Face (transformers, PEFT), spaCy, LangGraph, Flask, Sanic, SQLAlchemy
-}\vspace{-6pt}
+}
 \achievementSkill{
 \tech{MLOps \& Cloud}: Docker, Kubernetes, Elastic Container Service, Kubeflow, AWS, GCP, Vertex AI
-}\vspace{-6pt}
+}
 \achievementSkill{
 \tech{Databases \& Vector Stores}: BigQuery, PostgreSQL, Firestore, Redis, ChromaDB
-}\vspace{-6pt}
-    \vspace{5pt}
+}
 
 \section{Education}
 
 \experience{
-    
-    \role{MASc Computer Engineering}{University of Toronto}
-    {May 2023 -- Jun 2025}{
+    \role{MASc Computer Engineering}{University of Toronto}{May 2023 -- Jun 2025}{
         \achievement{
             \textbf{Thesis}: \href{https://files.zafarmahmood.com/thesis.pdf}{A Fully Generative Motivational Interviewing Chatbot for Moving Smokers Towards the Decision to Quit and LLM-Based Synthetic Smokers} \hspace{1pt}\textbar\hspace{1pt}  {\href{https://files.zafarmahmood.com/TRWOU2SP-redacted.pdf}{\textbf{GPA}: 4.0/4.0 \tech{\ExternalLink}}
         }}
-        
         \achievement{
-            Deployed a multi-agent therapeutic chatbot \cite{mahmood2025fullygenerativemotivationalinterviewing} on \tech{AWS ECS}, which helped smokers increase their confidence in quitting smoking by 1.7 (0-10 scale). Improved chatbot's therapeutic quality by 26\% by implementing \tech{ReAct} for counsellor behaviour selection.
+            Deployed a multi-agent therapeutic chatbot \cite{mahmood2025fullygenerativemotivationalinterviewing} on \tech{AWS ECS}, which helped smokers increase their confidence in quitting smoking by 1.7 (0-10 scale). Improved the chatbot's therapeutic quality by 26\% by implementing \tech{ReAct} for counsellor behaviour selection.
         }
         \achievement{
-            Devised a validation framework for high-fidelity persona installation. Tested the framework's viability by installing human smoker attributes into LLM-based  synthetic smoker ``doppelgängers''.
-        }
-    }
-}
-
-\section{Work Experience}
-
-\experience{
-    \role{Senior Software Engineer - AI}{Thomson Reuters}{Jan 2026 -- Present}{     
-        
-        \achievement{
-          Building AI agents to scale legal content delivery across Thomson Reuters' products.
-        }
-    }
-}
-\vspace{10pt}
-
-\experience{
-    \role{ML Engineer}{Pinterest / Innodata Inc.}{Jun 2025 -- Dec 2025}{     
-        
-        \achievement{
-          Worked on improving hybrid search relevance for Women's Fashion business vertical. Responsibilities included context engineering, prompt fine tuning, and automating data labeling workflows using LLM-as-a-Judge.
-        }
-    }
-}
-\vspace{10pt}
-
-
-\experience{
-    \role{NLP Engineer}{Dialpad Canada Inc.}{Apr 2019 -- Aug 2023}{     
-        
-        \achievement{
-            Deployed a real-time Spanish-English bilingual sentiment classification model by fine-tuning an English-only model. Achieved target F1 on the Spanish testset without performance loss on original English testset. Used \tech{transformers} and \tech{spaCy}.
+            Devised a validation framework for high-fidelity persona installation. Tested the framework's viability by installing human smoker attributes into LLM-based synthetic smoker ``doppelgängers''.
         }
         \achievement{
-            Reduced real-time inference latency by 4\% by replacing a sequential punctuation and casing pipeline with a multi-classification-head \tech{BERT} model. Identified and fixed performance bottlenecks in model's custom tokenizer using \tech{py-spy} and \tech{scalene}.
+            \textbf{Edward S. Rogers Sr. Graduate Scholarship} (2024): CAD 20,000 for outstanding academic accomplishments.
         }
-
-        \achievement{
-            Learned \tech{Angular} to develop an internal text-to-speech annotation platform. Adopted the iterative co-design paradigm and improved annotator efficiency by 12\% by adding features like hotkeys, smart text completion, and dynamic keyword highlighting.
-            Used \tech{Sanic} and \tech{PostgreSQL} for the backend, connected with cloud data sources and sinks, including \tech{BigQuery} and \tech{Cloud Storage} and deployed the application on \tech{Google Kubernetes Engine}.
-        }
-        \achievement{
-            Developed a tool to create synthetic speech data from a list of \emph{keywords}: used \tech{Beautiful Soup} for web scraping, \tech{spaCy} for named entity recognition and sentence creation, and \tech{Coqui TTS} to generate speech from sentences. The synthetic dataset was used to train a keyword boosting algorithm \cite{li2023ngramboostingimprovingcontextual} and helped improve keyword recognition accuracy on a real test set by 26\% relative.
-        }
-        
-        \achievement{
-            Built a \tech{Kubeflow} pipeline to automate the generation and verification of pronunciations of newly coined words (e.g., \emph{COVID-19}). The pipeline added $\sim$10,000 words in a year and helped the team beat a benchmark on pronunciation generation \cite{gautam-etal-2021-avengers}. 
-            
-          
-        }
-    }
-}
-\vspace{10pt}
-
-\experience{
-    \role{Data Scientist}{                          Exzeo Software Pvt. Ltd.                 }{Jun 2018 -- Mar 2019}{
-        \achievement{
-        Designed a text-based, omni-channel conversational agent using \tech{Google Dialogflow} to help customers file insurance claims.
-        }
-        
     }
 }
 
 \section{Publications}
+\nocite{abdelwahab2026whataretheythinking}
 \normaltextfont{
 \printbibliography[heading=none]
 }
 
-\vspace{0.27em}
-
 \section{Projects}
 
-    \project{\href{https://github.com/zaffnet/qareen}{\texttt{qareen}: A Framework to Discover Relevant and Diverse Multimodal Few-shot Examples. \tech{\ExternalLink}}}
+    \project{\href{https://github.com/zaffnet/qareen}{\texttt{qareen}: A Framework to Discover Relevant and Diverse Multimodal Few-shot Examples \tech{\ExternalLink}}}
         {2025}
-        {\achievement{Balances relevance and diversity with Maximum Marginal Relevance, and combines text and image signals by weighted sum or rank fusion.}
+        {\achievement{Built a tool that balances relevance and diversity with Maximum Marginal Relevance, and fuses text and image signals by weighted sum or rank.}
         }
     \project{\href{https://www.eecg.utoronto.ca/~jayar/ece1786.2023/download/autoannomi.pdf}{AutoAnnoMI: A Framework to Automate the Annotations of MI Conversations using LLMs \tech{\ExternalLink}}}
     {2023}
     {\achievement{Built an LLM tool to label counselling utterances; chain-of-thought and few-shot examples improved accuracy by $\sim$12\% over baseline.}
     }
-    
+    \project
+    {\href{https://www.kaggle.com/c/donorschoose-application-screening/discussion/55396}{Best Kernel Award among 80 kernels, Kaggle DonorsChoose.org Application Screening \tech{\ExternalLink}}}{2018}{}
     \project
     {\href{https://zaffnet.github.io/batch-normalization}{Benchmarking Batch Renormalization \tech{\ExternalLink}}}{2017}
     {\achievement{Implemented \texttt{BatchReNorm1d} module in \tech{PyTorch} and benchmarked its performance on image recognition datasets.}}
-
-\section{Awards}
-
-\project
-{Edward S. Rogers Sr. Graduate Scholarship, University of Toronto}{2024}
-{    \achievement{Received CAD 20,000 in recognition of outstanding academic accomplishments during Master's studies. }
-}
-
-
-\project
-    {\href{https://www.kaggle.com/c/donorschoose-application-screening/discussion/55396}{Best Kernel Award, Kaggle}}{2018}
-        {\achievement{\href{https://www.kaggle.com/c/donorschoose-application-screening/discussion/55396}{Won Best Kernel Award among 80 kernels in DonorsChoose.org Application Screening Challenge.}}
-    }
-
-\fancypagestyle{plain}{%
-    \fancyhf{}%
-    \renewcommand{\headrulewidth}{0pt}%
-    \renewcommand{\footrulewidth}{0pt}%
-    \fancyfoot[L]{%
-    \vspace*{-30pt}% Adjust this value as needed
-    \parbox{\textwidth}{\fontsize{11}{13.2}\selectfont{
-      $^\dagger$ Eligible to work in Canada without sponsorship.}}%
-    }%
-}
 
 \end{document}

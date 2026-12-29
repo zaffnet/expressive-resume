@@ -5,10 +5,10 @@
 
 \LoadClass{Expressive}
 
-\RequirePackage[paperwidth=14in, paperheight=20.5in, margin=0.9in]{geometry}
+\RequirePackage[letterpaper, margin=0.5in, footskip=16pt]{geometry}
 \pagestyle{empty}
 
-\newcommand{\headersep}{\hspace{25pt}}
+\newcommand{\headersep}{\hspace{14pt}}
 
 \newkeycommand{\resumeheader}[
     firstname,middleinitial,lastname,
@@ -23,10 +23,9 @@
     qrcode
 ]{%
 \begin{center}
-    \fontsize{35}{42}\selectfont\textsc{\commandkey{firstname}\space\commandkey{lastname}}
-    \\[5pt]
-    \vspace{5pt}
-\fontsize{16}{19.2}\selectfont{
+    \fontsize{22}{26}\selectfont\textsc{\commandkey{firstname}\space\commandkey{lastname}}
+    \\[3pt]
+\fontsize{10}{12}\selectfont{
     \ifcommandkey{state}{\location{\ifcommandkey{city}{\commandkey{city}, }{}\commandkey{state}}}{}%
     \ifcommandkey{phone}{\headersep\phone{\commandkey{phone}}}{}%
     \ifcommandkey{email}{\headersep\email{\commandkey{email}}}{}%
