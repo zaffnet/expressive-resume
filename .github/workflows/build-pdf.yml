@@ -2,13 +2,10 @@ name: Build and Publish
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
   push:
     branches: [main]
 
 concurrency:
-  # The concurrency group prevents simultaneous runs for the same ref (branch/PR)
-  # and cancels older in-progress runs when a new one starts.
   group: pdf-${{ github.ref }}
   cancel-in-progress: true
 
@@ -17,17 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      # The PR write permission is only needed for the final step to leave a comment
       pull-requests: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build PDF
-        run: |
-          chmod +x setup.sh && ./setup.sh
-          # Fails the step if the resume.pdf file was not created
-          test -f resume.pdf
+        run: ./setup.sh
 
       - name: Render pages for review
         run: |
@@ -55,32 +48,16 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_EC2_METADATA_DISABLED: "true"
-          R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          AWS_ENDPOINT_URL: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
         run: |
-          curl -sSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
-          unzip -q awscliv2.zip
-          sudo ./aws/install --bin-dir /usr/local/bin --install-dir /usr/local/aws-cli --update
-
-          # Archive this version
-          aws s3 cp resume.pdf "s3://resume/main-${GITHUB_SHA::8}.pdf" \
-            --endpoint-url "${R2_ENDPOINT}" \
-            --content-type application/pdf
-
+          aws s3 cp resume.pdf "s3://resume/main-${GITHUB_SHA::8}.pdf"
           # Without no-cache, Cloudflare serves the old PDF for up to four hours
-          aws s3 cp resume.pdf "s3://resume/zafarullah-mahmood-resume.pdf" \
-            --endpoint-url "${R2_ENDPOINT}" \
-            --cache-control no-cache \
-            --content-type application/pdf
+          aws s3 cp resume.pdf s3://resume/zafarullah-mahmood-resume.pdf --cache-control no-cache
 
       - name: Comment link on PR
         if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.payload.pull_request.number,
-              body: `Built PDF and page images: ${{ steps.pages.outputs.artifact-url }}`
-            })
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment ${{ github.event.number }} --edit-last --create-if-none \
+            --body "Built PDF and page images: ${{ steps.pages.outputs.artifact-url }}"
