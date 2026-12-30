@@ -27,6 +27,7 @@
 
 # Build tool auxiliary files
 *.fdb_latexmk
+*-SAVE-ERROR
 *.synctex
 *.synctex(busy)
 *.synctex.gz
@@ -57,8 +58,12 @@ latex.out/
 *.backup
 *~[0-9]*
 .texpadtmp
-./auto/*
+/auto/
 
 # Project-specific
 resume.pdf
+/page-*.png
+/info.txt
 .vscode/
+.claude/settings.local.json
+.DS_Store
