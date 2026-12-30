@@ -1,71 +1,10 @@
 #!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
 
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/data -w /data --entrypoint latexmk \
+  thubo/latexmk@sha256:6abdddea990de6f9f23623cafcb20e3a1be6ff191ebc6b93e3b92413a2b82098 \
+  -xelatex -interaction=nonstopmode -halt-on-error resume.tex
 
-set -e
-
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC_DIR="${ROOT_DIR}"
-
-build_with_local() {
-
-  echo "================ [local] cleaning ======================"
-  echo "Cleaning previous builds..."
-  (cd "${SRC_DIR}" && latexmk -f -C -xelatex resume.tex && cd ..)
-
-  echo "================ [local] compiling ======================"
-  echo "Building the resume with local latexmk..."
-  (cd "${SRC_DIR}" && latexmk -f -xelatex resume.tex && cd ..)
-
-  echo "================ [local] tidying ======================"
-  echo "Cleaning build artifacts..."
-  (cd "${SRC_DIR}" && latexmk -c -dvi- -ps- -pdf- resume.tex && cd ..)
-}
-
-build_with_docker() {
-  echo "====================================================="
-  echo "Building the resume using Docker..."
-  local uid gid
-  uid="$(id -u 2>/dev/null || echo 0)"
-  gid="$(id -g 2>/dev/null || echo 0)"
-
-  echo "====================================================="
-  echo "Cleaning previous builds..."
-  docker build -t resume-builder .
-  docker run --rm \
-    --user "${uid}:${gid}" \
-    -v "${SRC_DIR}":/data \
-    resume-builder -f -C -xelatex resume.tex
-
-  echo "======================================================"
-  echo "Building the resume with Docker..."
-  docker run --rm \
-    --user "${uid}:${gid}" \
-    -v "${SRC_DIR}":/data \
-    resume-builder -f -xelatex resume.tex
-
-  echo "======================================================"
-  echo "Cleaning all build files except resume.pdf..."
-  docker run --rm \
-    --user "${uid}:${gid}" \
-    -v "${SRC_DIR}":/data \
-    resume-builder -f -c -dvi- -ps- -pdf- resume.tex
-
-}
-
-
-if command -v latexmk >/dev/null 2>&1; then
-  echo "latexmk is available. Using local installation."
-  build_with_local
-else
-  if command -v docker >/dev/null 2>&1; then
-    echo "latexmk is not available, but Docker is. Using Docker."
-    build_with_docker
-  else
-    echo "Neither latexmk nor Docker is available." >&2
-    exit 1
-  fi
-fi
-
-
-echo "Build process completed."
-exit 0
+# Biber only warns about a citation that is missing from publications.bib.
+! grep WARN resume.blg
