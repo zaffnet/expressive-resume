@@ -11,7 +11,6 @@
 
 \RequirePackage[dvipsnames]{xcolor}
 \RequirePackage{fontawesome5}
-\RequirePackage{graphicx}
 \RequirePackage{tikz}
 \RequirePackage{enumitem}
 
