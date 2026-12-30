@@ -14,16 +14,6 @@
 \RequirePackage{tikz}
 \RequirePackage{enumitem}
 
-\RequirePackage{array}
-\newcolumntype{L}[1]
-{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
-\newcolumntype{C}[1]
-{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
-\newcolumntype{R}[1]
-{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
-\RequirePackage{multirow}
-
-
 \RequirePackage[colorlinks]{hyperref}
 \definecolor{linkcolour}{rgb}{0,0.0,0.0}
 \definecolor{citecolour}{rgb}{0.0, 0.2, 0.6}
@@ -65,20 +55,6 @@
 \titlespacing*{\section}{0pt}{\sectiongap}{\headinggap}
 
 
-% Subsection Formatting (slightly smaller)
-\titleformat{\subsection}
-{\subsectionfont\scshape\raggedright}  % reduced from default (which is often \large)
-{}
-{0em}
-{}
-[]
-\titlespacing{\subsection}
-{0pt}
-{0pt}
-{0pt}
-[0pt]
-
-
 %% Add support for commands with named arguments
 \RequirePackage{keycommand}
 % patch by Joseph Wright ("bug in the definition of \ifcommandkey (2010/04/27 v3.1415)"),
@@ -98,12 +74,6 @@
 
 %% ----- Custom Commands -----
 % Contact Information
-\newcommand{\nametitle}[2]{%
-    { \huge #1 {#2} }\\
-}
-
-\newcommand{\contactseparator}{\hspace{3pt}·\hspace{4pt}}
-
 \newcommand{\email}[1]{\faIcon{envelope} \href{mailto:#1}{#1}}
 % The number must include its country code. The link keeps only the digits and the plus sign.
 \ExplSyntaxOn
@@ -120,16 +90,10 @@
 \newcommand{\location}[1]{\faIcon{map-marker-alt} #1}
 
 
-\newcommand{\kaggle}[1]{\faIcon{kaggle} \href{https://www.kaggle.com/#1/code/}{#1}}
-
 \newcommand{\webpage}[1]{\faIcon{globe} \href{https://#1}{#1}}
 
 % Experience/Achievements
-\newcommand{\equivalent}{\textnormal{\textsc{equivalent}}}
-\newcommand{\honors}[1]{\textnormal{\emph{#1}}}
-\newcommand{\roletitle}[1]{\textbf{#1}}
 \newcommand{\tech}[1]{{{\color{Brown}{\fontseries{sb}\selectfont{#1}}}}}
-\newcommand{\tenure}[1]{\textsc{#1}}
 
 \setlist[itemize]{label=\raisebox{0.2ex}{\small$\bullet$}, labelindent=0pt, labelsep=0.4em, leftmargin=*}
 
@@ -178,17 +142,6 @@
   #4%
 }
 
-
-
-\newcommand{\mooc}[4]{
-
- \noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
-{
-
-\href{#1}{{\subsectionfont\bfseries{\selectfont{#2}}} \contactseparator{\normaltextfont{#3} \tech{\ExternalLink}}} } & {\subsectionfont\bfseries\selectfont{#4}}\\
-  \end{tabular*}\par
-  \vspace{2pt}
-}
 
 
 \newcommand{\experience}[1]{%

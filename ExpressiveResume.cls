@@ -11,11 +11,10 @@
 \newcommand{\headersep}{\hspace{14pt}}
 
 \newkeycommand{\resumeheader}[
-    firstname,middleinitial,lastname,
+    firstname,lastname,
     email,
     phone,
     github,
-    kaggle,
     webpage,
     linkedin,
     city,
@@ -30,18 +29,7 @@
     \ifcommandkey{email}{\headersep\email{\commandkey{email}}}{}%
     \ifcommandkey{linkedin}{\headersep\linkedin{\commandkey{linkedin}}}{}%
     \ifcommandkey{github}{\headersep\github{\commandkey{github}}}{}%
-    \ifcommandkey{kaggle}{\headersep\kaggle{\commandkey{kaggle}}}{}%
     \ifcommandkey{webpage}{\headersep\webpage{\commandkey{webpage}}}{}%
 
 \par}}%
 }
-
-
-\newcommand{\tagline}[2]{%
-    \begin{flushleft}
-        \textsc{#1}: #2
-    \end{flushleft}
-}
-\newcommand{\summary}[1]{\tagline{Summary}{#1}}
-\newcommand{\objective}[1]{\tagline{Objective}{#1}}
-
