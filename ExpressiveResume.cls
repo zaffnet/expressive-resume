@@ -19,8 +19,7 @@
     webpage,
     linkedin,
     city,
-    state,
-    qrcode
+    state
 ]{%
 {\centering
     {\fontsize{22}{26}\selectfont\textsc{\commandkey{firstname}\space\commandkey{lastname}}\par}
@@ -33,13 +32,6 @@
     \ifcommandkey{github}{\headersep\github{\commandkey{github}}}{}%
     \ifcommandkey{kaggle}{\headersep\kaggle{\commandkey{kaggle}}}{}%
     \ifcommandkey{webpage}{\headersep\webpage{\commandkey{webpage}}}{}%
-    \ifcommandkey{qrcode}{%
-        \begin{tikzpicture}[remember picture,overlay]
-            \node[anchor=north east, yshift=-.33in, xshift=-.5in]
-            at (current page.north east)
-            {\includegraphics[width=.1\linewidth]{\commandkey{qrcode}}};
-        \end{tikzpicture}
-    }{}%
 
 \par}}%
 }

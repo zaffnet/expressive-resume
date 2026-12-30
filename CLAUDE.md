@@ -23,7 +23,7 @@ GitHub Actions workflow (`.github/workflows/build-pdf.yml`) runs on pushes to `m
 ## Architecture
 
 - **`Expressive.cls`** — Base class: defines section/subsection formatting, custom commands (`\achievement`, `\achievementSkill`, `\role`, `\project`, `\tech`, `\mooc`), contact info commands (`\email`, `\phone`, `\github`, `\linkedin`, `\kaggle`, `\webpage`, `\location`), color scheme, hyperlink setup, and list styling. Uses `keycommand` for named arguments.
-- **`ExpressiveResume.cls`** — Resume-specific subclass: loads `Expressive`, sets page geometry (US Letter, 0.5in margins), and defines `\resumeheader` (a key-value command for the name/contact block with optional QR code overlay).
+- **`ExpressiveResume.cls`** — Resume-specific subclass: loads `Expressive`, sets page geometry (US Letter, 0.5in margins), and defines `\resumeheader` (a key-value command for the name/contact block).
 - **`resume.tex`** — The actual resume content. Sets fonts (EB Garamond), configures `biblatex` with custom author bolding and a custom `inproceedings` driver, and uses the commands from the class files.
 - **`publications.bib`** — BibTeX entries for publications, cited from `resume.tex`.
 
